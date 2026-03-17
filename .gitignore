@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# sensitive-guard runtime artifacts
+.sensitive-guard/bin/
+.sensitive-guard/audit/
+
+# AI skill metadata
+.claude/
+nul
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

@@ -1,0 +1,91 @@
+{
+  "_comment": "sensitive-guard configuration. Edit this file to customize behavior.",
+  "_docs": "https://github.com/sensitive-guard",
+  "version": "2.0",
+  "enabled": true,
+
+  "mode": "anonymize",
+
+  "trufflehog": {
+    "enabled": true,
+    "args": [],
+    "onlyVerified": false,
+    "excludeDetectors": [],
+    "includeDetectors": []
+  },
+
+  "updatePolicy": {
+    "enabled": true,
+    "checkIntervalDays": 7
+  },
+
+  "audit": {
+    "enabled": true,
+    "directory": ".sensitive-guard/audit",
+    "logLevel": "metadata"
+  },
+
+  "include": [
+    "**/*.{js,mjs,cjs,jsx,ts,tsx}",
+    "**/*.{py,rb,go,java,php,sh,bash,zsh}",
+    "**/*.{json,yaml,yml,toml,ini,cfg}",
+    "**/*.env",
+    "**/*.env.*",
+    "**/*.config.*",
+    "**/*.conf",
+    "**/*.properties",
+    "**/*.xml",
+    "**/*.plist",
+    "**/*.sql"
+  ],
+
+  "_exclude_note": "Test files are excluded by default. If your test files contain real credentials or PII (e.g. from database snapshots), remove the test exclusion patterns below.",
+  "exclude": [
+    "node_modules/**",
+    "vendor/**",
+    "dist/**",
+    "build/**",
+    "target/**",
+    ".git/**",
+    ".sensitive-guard/audit/**",
+    "**/*.test.*",
+    "**/*.spec.*",
+    "**/*_test.*",
+    "**/*_spec.*",
+    "**/*_test.go",
+    "test/**",
+    "tests/**",
+    "spec/**",
+    "__tests__/**",
+    "**/*.lock",
+    "**/*.sum",
+    "package-lock.json",
+    "yarn.lock",
+    "poetry.lock",
+    "Gemfile.lock",
+    "go.sum"
+  ],
+
+  "maxFileSizeKb": 1024,
+
+  "_patterns_note": "Patterns below control the PII regex engine. Credential patterns (apiKey, awsKey, etc.) are handled by TruffleHog and are not listed here — use trufflehog.excludeDetectors to disable specific TruffleHog detectors.",
+  "patterns": {
+    "email":        { "enabled": true,  "description": "Email addresses" },
+    "creditCard":   { "enabled": true,  "description": "Credit card numbers (Visa/MC/Amex/Discover, Luhn-validated)" },
+    "ipAddress":    { "enabled": false, "description": "IPv4 addresses (many are legitimate, disabled by default)" },
+    "customerName": { "enabled": false, "description": "Full names in data files (high false-positive rate, disabled by default)" }
+  },
+
+  "whitelist": [
+    "example@example.com",
+    "test@test.com",
+    "user@domain.com",
+    "admin@example.com",
+    "noreply@example.com",
+    "no-reply@example.com",
+    "support@example.com"
+  ],
+
+  "customPatterns": [
+  ]
+}
